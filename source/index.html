@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Y2K Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+<main>
+    <div class="heading">
+        <h1>Y2K Demo</h1>
+        <button id="reset">Анхны утга</button>
+    </div>
+
+    <!-- Бүх туршилтад ашиглах pivot -->
+    <section class="panel pivot-panel">
+        <label for="pivot">Pivot year <output id="pivotValue">70</output></label>
+        <div>
+            <input type="range" id="pivot" min="0" max="99" value="70">
+            <div class="scale"><span>00</span><span>25</span><span>50</span><span>75</span><span>99</span></div>
+        </div>
+        <div id="pivotRule" class="formula"></div>
+    </section>
+
+    <div class="experiments">
+        <!-- 1. Нас тооцоолох -->
+        <section class="panel">
+            <h2>1. Нас тооцоолох</h2>
+            <div class="fields">
+                <label>Төрсөн он (YY)
+                    <input id="birth" type="number" min="0" max="99" step="1" value="75">
+                </label>
+                <label>Одоогийн он (YY)
+                    <input id="today" type="number" min="0" max="99" step="1" value="00">
+                </label>
+            </div>
+            <div class="results" aria-live="polite">
+                <div class="result old">
+                    <span>Хуучин арга</span>
+                    <strong id="ageOld">—</strong>
+                    <div id="ageOldFormula" class="formula"></div>
+                </div>
+                <div class="result fixed">
+                    <span>Windowing</span>
+                    <strong id="ageNew">—</strong>
+                    <div id="ageNewFormula" class="formula"></div>
+                </div>
+            </div>
+            <svg class="chart" viewBox="0 0 460 154" role="img" aria-label="Насны график">
+                <g class="grid-lines">
+                    <path d="M65 15V125 M155 15V125 M335 15V125 M425 15V125"/>
+                    <path class="zero" d="M245 15V125"/>
+                </g>
+                <g class="tick" text-anchor="middle">
+                    <text x="65" y="143">-100</text><text x="155" y="143">-50</text>
+                    <text x="245" y="143">0</text><text x="335" y="143">50</text><text x="425" y="143">100</text>
+                </g>
+                <text x="8" y="49">Хуучин</text>
+                <text x="8" y="100">Window</text>
+                <g id="ageBars">
+                    <rect id="oldBar" y="29" height="28" rx="4" class="red-fill"/>
+                    <rect id="newBar" y="80" height="28" rx="4" class="green-fill"/>
+                    <text id="oldBarLabel" y="24" text-anchor="middle" class="bar-label"/>
+                    <text id="newBarLabel" y="75" text-anchor="middle" class="bar-label"/>
+                </g>
+            </svg>
+        </section>
+
+        <!-- 2. Он харьцуулах -->
+        <section class="panel">
+            <h2>2. Он харьцуулах</h2>
+            <div class="fields">
+                <label>Эхний он (YY)
+                    <input id="first" type="number" min="0" max="99" step="1" value="99">
+                </label>
+                <label>Хоёр дахь он (YY)
+                    <input id="second" type="number" min="0" max="99" step="1" value="00">
+                </label>
+            </div>
+            <div class="results" aria-live="polite">
+                <div class="result old">
+                    <span>Хуучин арга</span>
+                    <strong id="sortOld">—</strong>
+                    <div id="sortOldFormula" class="formula"></div>
+                </div>
+                <div class="result fixed">
+                    <span>Windowing</span>
+                    <strong id="sortNew">—</strong>
+                    <div id="sortNewFormula" class="formula"></div>
+                </div>
+            </div>
+            <svg class="chart" viewBox="0 0 460 154" role="img" aria-label="Онуудын цагийн шугам">
+                <g class="grid-lines">
+                    <path d="M65 12V124 M155 12V124 M335 12V124 M425 12V124 M65 40H425 M65 100H425"/>
+                    <path class="zero" d="M245 12V124"/>
+                </g>
+                <g class="tick" text-anchor="middle">
+                    <text x="65" y="145">1900</text><text x="155" y="145">1950</text>
+                    <text x="245" y="145">2000</text><text x="335" y="145">2050</text><text x="425" y="145">2100</text>
+                </g>
+                <text x="8" y="44">Хуучин</text><text x="8" y="104">Window</text>
+                <g id="yearPoints" text-anchor="middle">
+                    <circle id="oldFirstPoint" cy="37" r="5" class="blue-fill"/>
+                    <text id="oldFirstLabel" y="26" class="blue-fill"/>
+                    <circle id="oldSecondPoint" cy="43" r="5" class="green-fill"/>
+                    <text id="oldSecondLabel" y="59" class="green-fill"/>
+                    <circle id="newFirstPoint" cy="97" r="5" class="blue-fill"/>
+                    <text id="newFirstLabel" y="86" class="blue-fill"/>
+                    <circle id="newSecondPoint" cy="103" r="5" class="green-fill"/>
+                    <text id="newSecondLabel" y="119" class="green-fill"/>
+                </g>
+            </svg>
+            <div class="legend"><span><i class="blue-fill"></i>Эхний он</span><span><i class="green-fill"></i>Хоёр дахь он</span></div>
+        </section>
+
+        <!-- 3. Windowing хөрвүүлэлт -->
+        <section class="panel full">
+            <h2>3. Windowing хөрвүүлэлт</h2>
+            <div class="window-layout">
+                <div>
+                    <label>Хадгалсан он (YY)
+                        <input id="yy" type="number" min="0" max="99" step="1" value="00">
+                    </label>
+                    <div class="result fixed conversion" aria-live="polite">
+                        <span>Хөрвүүлсэн он</span>
+                        <strong id="windowValue">—</strong>
+                        <div id="windowFormula" class="formula"></div>
+                    </div>
+                </div>
+                <div>
+                    <svg class="chart window-chart" viewBox="0 0 660 196" role="img" aria-label="YY болон YYYY хөрвүүлэлтийн график">
+                        <g class="grid-lines">
+                            <path d="M60 25H625 M60 60H625 M60 130H625 M60 165H625 M60 25V165 M202.68 25V165 M345.35 25V165 M488.03 25V165 M625 25V165"/>
+                            <path class="zero" d="M60 95H625"/>
+                        </g>
+                        <g class="tick" text-anchor="end">
+                            <text x="51" y="29">2100</text><text x="51" y="64">2050</text><text x="51" y="99">2000</text>
+                            <text x="51" y="134">1950</text><text x="51" y="169">1900</text>
+                        </g>
+                        <g class="tick" text-anchor="middle">
+                            <text x="60" y="184">00</text><text x="202.68" y="184">25</text><text x="345.35" y="184">50</text>
+                            <text x="488.03" y="184">75</text><text x="625" y="184">99</text>
+                        </g>
+                        <line id="years2000" class="green-line"/>
+                        <line id="years1900" class="blue-line"/>
+                        <line id="pivotLine" y1="20" y2="165" class="pivot-line"/>
+                        <circle id="selectedYear" r="6" class="selected-point"/>
+                    </svg>
+                    <div class="legend"><span><i class="blue-fill"></i>1900-аад он</span><span><i class="green-fill"></i>2000-аад он</span></div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>
