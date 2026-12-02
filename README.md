@@ -9,3 +9,6 @@ gcc main.c -o y2k
 2. Цэснээс сонгоно.
 3. Он (`00..99`) оруулна.
 4. Үр дүнд алдаатай болон windowing аргаар зассан ялгаа харагдана.
+
+Web:
+https://anandnyamjargal.github.io/compsys-y2k/
