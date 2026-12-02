@@ -39,8 +39,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outl
 .results, .conversion { margin-top: 14px; }
 .result { padding: 13px; border-radius: 9px; min-width: 0; }
 .result span { font-size: 13px; font-weight: 600; }
-.old { background: transparent; color: var(--violet); }
-.fixed { background: transparent; color: var(--orange); }
+.old { background: transparent; color: var(--blue); }
+.fixed { background: transparent; color: var(--green); }
 .result strong { display: block; font-size: clamp(25px, 3vw, 34px); line-height: 1.3; font-weight: 750; }
 .formula { font: 13px/1.6 ui-monospace, Consolas, monospace; color: var(--muted); overflow-wrap: anywhere; }
 .chart { display: block; width: 100%; height: auto; margin-top: 14px; }
@@ -72,4 +72,20 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outl
 #sortOld,
 #sortNew {
     display: none;
+}
+
+#yearPoints .blue-fill {
+    fill: var(--violet);
+}
+
+#yearPoints .green-fill {
+    fill: var(--orange);
+}
+
+svg[aria-label="Онуудын цагийн шугам"] + .legend .blue-fill {
+    background: var(--violet);
+}
+
+svg[aria-label="Онуудын цагийн шугам"] + .legend .green-fill {
+    background: var(--orange);
 }
