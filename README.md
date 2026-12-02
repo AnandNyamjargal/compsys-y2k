@@ -10,5 +10,5 @@ gcc main.c -o y2k
 3. Он (`00..99`) оруулна.
 4. Үр дүнд алдаатай болон windowing аргаар зассан ялгаа харагдана.
 
-Web:
+## Web:
 https://anandnyamjargal.github.io/compsys-y2k/
